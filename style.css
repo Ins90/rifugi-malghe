@@ -1,0 +1,75 @@
+:root {
+  --bosco: #1f4d3a; --testo: #1d2521; --tenue: #59655f; --linea: #d5dbd7; --fondo: #fff; --velo: #f1f4f2;
+  --r: #b3261e; --b: #1c5d99; --m: #a65a00; --x: #6b6f6d;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; }
+body { display: flex; flex-direction: column; height: 100dvh; font: 16px/1.4 system-ui, sans-serif; color: var(--testo); background: var(--fondo); }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid #e0a100; outline-offset: 1px; }
+
+header { padding: 10px 12px 8px; background: var(--bosco); color: #fff; }
+.riga { display: flex; gap: 8px; }
+.riga input { flex: 1; min-width: 0; height: 44px; padding: 0 12px; border: 0; border-radius: 8px; background: #fff; color: var(--testo); }
+.riga button { height: 44px; padding: 0 14px; border: 1px solid #ffffff80; border-radius: 8px; background: none; color: #fff; }
+.riga button[aria-expanded=true], .riga button.attivi { background: #fff; color: var(--bosco); }
+.tipi { display: flex; gap: 6px; margin-top: 8px; overflow-x: auto; scrollbar-width: none; }
+.tipi button { flex: none; display: flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border: 1px solid #ffffff70; border-radius: 18px; background: none; color: #fff; font-size: 14px; }
+.tipi button[aria-pressed=true] { background: #fff; color: var(--testo); }
+.punto { flex: none; width: 11px; height: 11px; border-radius: 50%; border: 1px solid #fff; background: var(--c); }
+.filtri { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; font-size: 14px; }
+.filtri label { display: flex; flex-direction: column; gap: 3px; }
+.filtri label:first-child, .filtri .spunta { grid-column: 1 / -1; }
+.filtri select, .filtri input[type=number] { width: 100%; height: 42px; padding: 0 10px; border: 0; border-radius: 6px; background: #fff; color: var(--testo); }
+.filtri .spunta { flex-direction: row; align-items: center; gap: 8px; min-height: 32px; }
+.spunta input { width: 20px; height: 20px; }
+.filtri button { grid-column: 1 / -1; height: 40px; border: 1px solid #ffffff80; border-radius: 6px; background: none; color: #fff; }
+
+main { position: relative; flex: 1; min-height: 0; display: flex; }
+#mappa { flex: 1; min-width: 0; z-index: 0; background: #e6ebe7; }
+#elenco { display: none; flex: 1; min-width: 0; overflow-y: auto; }
+body:not([data-vista=mappa]) #elenco { display: block; }
+body:not([data-vista=mappa]) :is(#mappa, #posizione) { display: none; }
+.testa { position: sticky; top: 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 10px; padding: 8px 14px; background: var(--velo); border-bottom: 1px solid var(--linea); font-size: 14px; }
+.testa select { height: 34px; max-width: 100%; border: 1px solid var(--linea); border-radius: 6px; background: #fff; }
+#lista { list-style: none; margin: 0; padding: 0; }
+#lista button { display: flex; gap: 12px; align-items: baseline; width: 100%; padding: 12px 14px; border: 0; border-bottom: 1px solid var(--linea); background: none; text-align: left; }
+#lista button:hover { background: var(--velo); }
+#lista .nome { font-weight: 600; overflow-wrap: anywhere; }
+#lista small { display: block; color: var(--tenue); font-size: 14px; }
+#lista .vuoto { padding: 28px 20px; color: var(--tenue); }
+#altri { display: block; margin: 14px auto; padding: 10px 20px; border: 1px solid var(--bosco); border-radius: 8px; background: #fff; }
+#posizione { position: absolute; right: 12px; bottom: 28px; z-index: 1; width: 48px; height: 48px; border: 1px solid var(--linea); border-radius: 50%; background: #fff; font-size: 24px; line-height: 1; box-shadow: 0 1px 4px #0004; }
+
+#scheda { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; max-height: 62%; overflow-y: auto; padding: 16px; background: #fff; border-top: 4px solid var(--c); box-shadow: 0 -2px 12px #0003; outline: 0; }
+#scheda h1 { margin: 2px 44px 2px 0; font-size: 22px; line-height: 1.2; overflow-wrap: anywhere; }
+#scheda p { margin: 0; }
+.tipo { color: var(--c); font-weight: 600; font-size: 14px; }
+.tenue { color: var(--tenue); font-size: 14px; }
+.chiudi { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; border: 0; background: none; font-size: 26px; }
+.azioni { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0; }
+.azioni a, .azioni button { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 10px; border: 1px solid var(--bosco); border-radius: 8px; background: #fff; color: var(--bosco); font-size: 15px; text-align: center; text-decoration: none; }
+.azioni button[aria-pressed=true] { background: var(--bosco); color: #fff; }
+#scheda dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; margin: 14px 0; }
+#scheda dt { color: var(--tenue); }
+#scheda dd { margin: 0; overflow-wrap: anywhere; }
+#scheda dl a { color: #1c5d99; }
+
+nav { display: flex; padding-bottom: env(safe-area-inset-bottom); border-top: 1px solid var(--linea); background: #fff; }
+nav button { flex: 1; min-height: 54px; padding: 0 2px; border: 0; border-top: 3px solid transparent; background: none; color: var(--tenue); font-size: 14px; }
+nav button[aria-current=true] { border-color: var(--bosco); color: var(--bosco); font-weight: 600; }
+#avviso { position: fixed; left: 12px; right: 12px; bottom: 80px; z-index: 5; max-width: 480px; margin: auto; padding: 12px 16px; border-radius: 8px; background: #222; color: #fff; }
+
+@media (min-width: 800px) {
+  .filtri { grid-template-columns: 1.4fr 1fr 1fr auto auto; align-items: end; }
+  .filtri label:first-child, .filtri .spunta, .filtri button { grid-column: auto; }
+  .filtri .spunta { height: 42px; }
+  .filtri button { padding: 0 14px; }
+  body #elenco { display: block !important; flex: 0 0 360px; border-right: 1px solid var(--linea); }
+  body #mappa { display: block !important; }
+  nav [data-vai=elenco] { display: none; }
+  body #posizione { display: block !important; }
+  #scheda { left: auto; right: 12px; top: 12px; bottom: auto; width: 380px; max-height: calc(100% - 24px); border-radius: 0 0 8px 8px; }
+}

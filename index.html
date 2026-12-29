@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rifugi e malghe</title>
+<meta name="theme-color" content="#1f4d3a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icone/icona-192.png">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-vista="mappa">
+<header>
+  <div class="riga">
+    <input id="cerca" type="search" placeholder="Cerca rifugio, malga, comune…" aria-label="Cerca" autocomplete="off">
+    <button id="apri-filtri" aria-expanded="false" aria-controls="filtri">Filtri</button>
+  </div>
+  <div id="tipi" class="tipi" role="group" aria-label="Tipi di posto"></div>
+  <div id="filtri" class="filtri" hidden>
+    <label>Regione <select id="regione"><option value="">Tutto il nord</option></select></label>
+    <label>Quota minima (m) <input id="qmin" type="number" inputmode="numeric" min="0" max="4700" step="100" placeholder="0"></label>
+    <label>Quota massima (m) <input id="qmax" type="number" inputmode="numeric" min="0" max="4700" step="100" placeholder="4700"></label>
+    <label class="spunta"><input id="contatto" type="checkbox"> Solo con telefono o sito</label>
+    <button id="azzera">Azzera filtri</button>
+  </div>
+</header>
+<main>
+  <section id="elenco" aria-label="Elenco">
+    <div class="testa">
+      <span id="conta" role="status">Carico i posti…</span>
+      <select id="ordine" aria-label="Ordina">
+        <option value="centro">Vicini al centro mappa</option>
+        <option value="nome">Nome</option>
+        <option value="alto">Quota, dal più alto</option>
+        <option value="basso">Quota, dal più basso</option>
+      </select>
+    </div>
+    <ul id="lista"></ul>
+    <button id="altri" hidden>Mostra altri</button>
+  </section>
+  <div id="mappa" aria-label="Mappa"></div>
+  <button id="posizione" aria-label="Vai alla mia posizione" title="Vicino a me">◎</button>
+  <article id="scheda" hidden tabindex="-1" aria-label="Scheda del posto"></article>
+</main>
+<nav aria-label="Viste">
+  <button data-vai="mappa">Mappa</button>
+  <button data-vai="elenco">Elenco</button>
+  <button data-vai="preferiti">Preferiti</button>
+  <button data-vai="fatti">Già fatti</button>
+</nav>
+<div id="avviso" role="alert" hidden></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+<script src="app.js"></script>
+</body>
+</html>
